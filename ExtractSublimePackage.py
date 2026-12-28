@@ -59,6 +59,7 @@ def extract_package(filename):
     except zipfile.BadZipfile:
         # can't open the file
         _msg("package file %s is invalid" % base_name)
+        return
     with contextlib.closing(arc):
         try:
             os.mkdir(outdir, packages_dir_mode())
